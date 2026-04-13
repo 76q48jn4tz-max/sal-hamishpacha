@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(sudo chmod:*)",
+      "Bash(npm run:*)"
+    ]
+  }
+}

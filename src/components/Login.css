@@ -1,0 +1,198 @@
+/* ── Login Screen ─────────────────────────── */
+.login-screen {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background bubbles */
+.login-bubbles { position: absolute; inset: 0; pointer-events: none; }
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+.bubble-1 { width: 200px; height: 200px; top: -60px;  right: -60px; }
+.bubble-2 { width: 140px; height: 140px; top: 40%;    left: -50px; }
+.bubble-3 { width: 80px;  height: 80px;  bottom: 15%; right: 20px; }
+.bubble-4 { width: 120px; height: 120px; bottom: -30px; left: 20%; }
+.bubble-5 { width: 60px;  height: 60px;  top: 20%;    right: 15%; }
+.bubble-6 { width: 90px;  height: 90px;  top: 55%;    right: -20px; }
+
+/* ── Card ────────────────────────────────── */
+.login-card {
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 36px 28px 32px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+  animation: slideUp 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  z-index: 1;
+}
+
+.login-hero {
+  margin-bottom: 12px;
+}
+
+.login-cart-icon {
+  font-size: 60px;
+  display: inline-block;
+  animation: popIn 0.5s 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+}
+
+.login-title {
+  font-size: 30px;
+  font-weight: 800;
+  color: #1a202c;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.login-sub {
+  font-size: 15px;
+  color: #718096;
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+
+/* ── Code Form ───────────────────────────── */
+.code-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.code-input {
+  width: 100%;
+  padding: 18px 20px;
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+  letter-spacing: 14px;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  direction: ltr;
+  color: #2d3748;
+  background: #f7fafc;
+}
+
+.code-input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.18);
+  background: white;
+}
+
+.login-error {
+  color: #e53e3e;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: -6px;
+}
+
+.btn-join {
+  width: 100%;
+  padding: 16px;
+  font-size: 17px;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 14px;
+  transition: opacity 0.2s, transform 0.15s;
+  letter-spacing: 0.3px;
+}
+
+.btn-join:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-join:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.btn-join:not(:disabled):hover {
+  opacity: 0.92;
+}
+
+/* ── Member Grid ─────────────────────────── */
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+/* Last item when odd count → center it */
+.member-grid > button:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  max-width: 160px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.member-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 12px;
+  border-radius: 18px;
+  border: 2.5px solid transparent;
+  background: #f7fafc;
+  transition: all 0.18s ease;
+}
+
+.member-btn:hover {
+  border-color: var(--mc);
+  background: white;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.member-btn:active {
+  transform: scale(0.95);
+}
+
+.member-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 800;
+  color: white;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  letter-spacing: -0.5px;
+}
+
+.member-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+.btn-back {
+  font-size: 14px;
+  color: #a0aec0;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: color 0.2s;
+}
+
+.btn-back:hover {
+  color: #667eea;
+}

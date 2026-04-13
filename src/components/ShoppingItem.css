@@ -1,0 +1,231 @@
+/* ── Shopping Item Card ──────────────────── */
+.shopping-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  box-shadow: var(--shadow);
+  animation: slideInRight 0.28s ease-out;
+  transition: opacity 0.28s, transform 0.28s, max-height 0.3s;
+  overflow: hidden;
+}
+
+.shopping-item.item-done {
+  opacity: 0.55;
+  background: #fafafa;
+}
+
+.shopping-item.item-removing {
+  opacity: 0;
+  transform: translateX(40px) scale(0.95);
+  max-height: 0;
+  margin-bottom: 0;
+  padding: 0;
+}
+
+/* ── Check Button ────────────────────────── */
+.check-btn {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: transform 0.15s;
+}
+
+.check-btn:active {
+  transform: scale(0.85);
+}
+
+.check-ring {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2.5px solid #cbd5e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  background: white;
+}
+
+.check-btn.checked .check-ring {
+  background: #48bb78;
+  border-color: #48bb78;
+}
+
+.check-tick {
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* ── Emoji ───────────────────────────────── */
+.item-emoji {
+  font-size: 26px;
+  flex-shrink: 0;
+  line-height: 1;
+  transition: opacity 0.2s;
+}
+
+.item-done .item-emoji {
+  opacity: 0.6;
+}
+
+/* ── Info ────────────────────────────────── */
+.item-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.item-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.2s;
+}
+
+.item-done .item-name {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.item-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.item-cat-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.item-who {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.mini-avatar {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7px;
+  font-weight: 800;
+  color: white;
+  flex-shrink: 0;
+  letter-spacing: -0.5px;
+}
+
+.item-time {
+  color: #c4c4c4;
+}
+
+/* ── Right Controls ──────────────────────── */
+.item-right-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: #f7fafc;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: #667eea;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+
+.qty-btn:hover:not(:disabled) {
+  background: #ebf0ff;
+}
+
+.qty-btn:disabled {
+  color: #cbd5e0;
+  cursor: not-allowed;
+}
+
+.qty-btn:active:not(:disabled) {
+  background: #dde4ff;
+}
+
+.qty-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  min-width: 20px;
+  text-align: center;
+  padding: 0 2px;
+}
+
+.qty-unit {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.done-qty {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.delete-btn {
+  font-size: 14px;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  transition: background 0.15s, transform 0.15s;
+  opacity: 0.45;
+}
+
+.delete-btn:hover {
+  background: #fff5f5;
+  opacity: 1;
+}
+
+.delete-btn:active {
+  transform: scale(0.88);
+}
