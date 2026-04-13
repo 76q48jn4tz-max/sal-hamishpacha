@@ -31,6 +31,31 @@ export default function AddItemModal({ familyCode, member, existingItems, onClos
     });
   }, [search, category]);
 
+  const handleAddFreeText = async () => {
+    const name = search.trim();
+    if (!name || adding === '__free__') return;
+    setAdding('__free__');
+    try {
+      await addItem(familyCode, {
+        productId: `custom_${Date.now()}`,
+        name,
+        emoji:     '✏️',
+        category:  'כללי',
+        unit:      'יחידה',
+        quantity:  1,
+        done:      false,
+        addedBy:   member,
+        updatedBy: member,
+      });
+      setSearch('');
+      searchRef.current?.focus();
+    } catch (err) {
+      console.error('Failed to add free text item:', err);
+    } finally {
+      setAdding(null);
+    }
+  };
+
   const handleAdd = async (product) => {
     if (adding === product.id) return;
     setAdding(product.id);
@@ -107,10 +132,31 @@ export default function AddItemModal({ familyCode, member, existingItems, onClos
 
         {/* Product list */}
         <div className="products-scroll">
+          {/* Free-text row — always shown when there's a search term */}
+          {search.trim() && (
+            <button
+              className={`product-row free-text-row${adding === '__free__' ? ' adding-free' : ''}`}
+              onClick={handleAddFreeText}
+              disabled={adding === '__free__'}
+            >
+              <span className="product-emoji">✏️</span>
+              <div className="product-details">
+                <span className="product-name">הוסף "{search.trim()}"</span>
+                <span className="product-meta">מוצר חופשי · יחידה</span>
+              </div>
+              <span className="product-action">
+                {adding === '__free__'
+                  ? <span className="adding-spinner" />
+                  : <span className="add-plus">+</span>
+                }
+              </span>
+            </button>
+          )}
+
           {filtered.length === 0 ? (
             <div className="no-results">
               <span>😕</span>
-              <p>לא נמצאו מוצרים</p>
+              <p>לא נמצאו מוצרים בקטלוג</p>
             </div>
           ) : (
             filtered.map((product) => {

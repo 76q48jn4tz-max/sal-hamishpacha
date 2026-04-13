@@ -40,6 +40,9 @@ export default function ShoppingList({ member, familyCode, onLogout }) {
   const handleQty      = (item, qty) =>
     updateItem(familyCode, item.id, { quantity: qty, updatedBy: member });
 
+  const handleNote     = (item, note) =>
+    updateItem(familyCode, item.id, { note, updatedBy: member });
+
   const handleDelete   = (item) => deleteItem(familyCode, item.id);
 
   const handleClearDone = () => clearDoneItems(familyCode, items);
@@ -114,6 +117,7 @@ export default function ShoppingList({ member, familyCode, onLogout }) {
                 currentMember={member}
                 onToggleDone={handleToggle}
                 onUpdateQuantity={handleQty}
+                onUpdateNote={handleNote}
                 onDelete={handleDelete}
               />
             ))}
@@ -135,6 +139,7 @@ export default function ShoppingList({ member, familyCode, onLogout }) {
                 currentMember={member}
                 onToggleDone={handleToggle}
                 onUpdateQuantity={handleQty}
+                onUpdateNote={handleNote}
                 onDelete={handleDelete}
               />
             ))}

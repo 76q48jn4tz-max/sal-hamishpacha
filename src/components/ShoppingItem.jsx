@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { CATEGORY_COLORS } from '../data/products';
 import './ShoppingItem.css';
 
@@ -18,9 +18,37 @@ export default function ShoppingItem({
   item,
   onToggleDone,
   onUpdateQuantity,
+  onUpdateNote,
   onDelete,
 }) {
-  const [removing, setRemoving] = useState(false);
+  const [removing,     setRemoving]     = useState(false);
+  const [editingNote,  setEditingNote]  = useState(false);
+  const [noteText,     setNoteText]     = useState(item.note ?? '');
+  const noteInputRef = useRef(null);
+
+  // Keep local note text in sync when Firestore pushes an update
+  useEffect(() => {
+    if (!editingNote) setNoteText(item.note ?? '');
+  }, [item.note, editingNote]);
+
+  const saveNote = () => {
+    const trimmed = noteText.trim();
+    if (trimmed !== (item.note ?? '').trim()) {
+      onUpdateNote(item, trimmed);
+    }
+    setEditingNote(false);
+  };
+
+  const handleNoteKeyDown = (e) => {
+    if (e.key === 'Enter')  { e.preventDefault(); saveNote(); }
+    if (e.key === 'Escape') { setNoteText(item.note ?? ''); setEditingNote(false); }
+  };
+
+  const startEditingNote = () => {
+    if (item.done) return;
+    setEditingNote(true);
+    setTimeout(() => noteInputRef.current?.focus(), 30);
+  };
 
   const catColors = CATEGORY_COLORS[item.category] ?? { bg: '#f7fafc', text: '#4a5568' };
 
@@ -61,6 +89,29 @@ export default function ShoppingItem({
       {/* Info */}
       <div className="item-info">
         <span className="item-name">{item.name}</span>
+
+        {/* ── Note ── */}
+        {editingNote ? (
+          <input
+            ref={noteInputRef}
+            className="note-input"
+            value={noteText}
+            onChange={(e) => setNoteText(e.target.value)}
+            onBlur={saveNote}
+            onKeyDown={handleNoteKeyDown}
+            placeholder="הוסף הערה..."
+            maxLength={80}
+            dir="rtl"
+          />
+        ) : (
+          <div className="note-area" onClick={startEditingNote}>
+            {item.note
+              ? <span className="note-text">💬 {item.note}</span>
+              : !item.done && <span className="note-add-hint">+ הערה</span>
+            }
+          </div>
+        )}
+
         <div className="item-meta">
           <span
             className="item-cat-badge"
